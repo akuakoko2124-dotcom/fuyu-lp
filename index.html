@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冬を待つ人 / Fuyuwomatsuhito | POETRY RAPPER</title>
+    <meta name="description" content="冬を待つ人 / Fuyuwomatsuhito - POETRY RAPPER. 冷え切った冬を、言葉の熱で溶かす。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background overlay of the organic lines (image_1.png) covering the entire page except hero which has image_0.png -->
+    <div class="organic-lines-bg"></div>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <img src="images/fuyu_logo.jpg" alt="冬を待つ人" class="hero-logo">
+            <h2 class="hero-subtitle">POETRY RAPPER</h2>
+        </div>
+        <div class="scroll-indicator">
+            <div class="line"></div>
+            <span>SCROLL</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="lyrics-section">
+            <div class="lyrics-content">
+                <p class="lyric-text">ここになんかかっこいい文言あっても良い</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <a href="https://big-up.style/EdaRSKzqGe" target="_blank" rel="noopener noreferrer" class="cta-button"><span>LISTEN NOW</span></a>
+        </section>
+
+        <section class="contact-section">
+            <div class="social-links">
+                <a href="https://x.com/Fuyu_nite" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg>
+                    <span>@Fuyu_nite</span>
+                </a>
+                <a href="mailto:fuyuwomatsu.1903@gmail.com" class="social-icon email-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>fuyuwomatsu.1903@gmail.com</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 冬を待つ人 / Fuyuwomatsuhito. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Simple parallax effect for organic lines
+        document.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const bg = document.querySelector('.organic-lines-bg');
+            if(bg) {
+                bg.style.backgroundPositionY = -(scrollPos * 0.3) + 'px';
+            }
+            
+            const heroContent = document.querySelector('.hero-content');
+            if(heroContent) {
+                heroContent.style.transform = `translateY(${scrollPos * 0.4}px)`;
+                heroContent.style.opacity = 1 - (scrollPos / 600);
+            }
+        });
+    </script>
+</body>
+</html>

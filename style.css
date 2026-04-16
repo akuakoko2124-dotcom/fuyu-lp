@@ -1,0 +1,266 @@
+/* Custom Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-bg: #050505; /* Deep shadow black */
+    --color-text: #e0e0e0; /* Distressed off-white */
+    --color-text-dark: #888888;
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Oswald', sans-serif;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Organic lines creeping over everything except Hero */
+.organic-lines-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('images/image_1.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat-y;
+    opacity: 0.6; /* Subtle */
+    z-index: -1;
+    mix-blend-mode: screen; /* Changed to screen for better visibility of lines */
+    pointer-events: none;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.95) 100%), url('images/hero_person.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end; /* Align content to right */
+    padding-right: 8%; /* Right margin */
+    text-align: center;
+    z-index: 10;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    mix-blend-mode: screen; /* Applied at the stacking context level */
+}
+
+.hero-logo {
+    max-height: 60vh;
+    max-width: 90vw;
+    object-fit: contain;
+    filter: invert(1); /* Turns white bg to black, black text to white */
+    opacity: 0.9;
+    animation: fadeLogo 3s ease-out forwards;
+}
+
+@keyframes fadeLogo {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 0.9;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    color: #a0a0a0;
+    margin-top: 2rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+}
+
+.scroll-indicator span {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    margin-top: 0.5rem;
+}
+
+.scroll-indicator .line {
+    width: 1px;
+    height: 40px;
+    background-color: var(--color-text);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+    40% { transform: translate(-50%, -10px); }
+    60% { transform: translate(-50%, -5px); }
+}
+
+/* --- MAIN CONTENT --- */
+main {
+    position: relative;
+    z-index: 1; /* Flows over the fixed background */
+    background: transparent;
+    padding-bottom: 100px;
+}
+
+/* --- LYRICS SECTION --- */
+.lyrics-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.lyric-text {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.8;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.8);
+    background: -webkit-linear-gradient(#fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding-bottom: 2rem;
+}
+
+/* --- CTA SECTION --- */
+.cta-section {
+    min-height: 40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cta-button {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 1.5rem 4rem;
+    background-color: rgba(20, 20, 20, 0.8);
+    border: 1px solid #444;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('images/image_1.png');
+    background-size: cover;
+    opacity: 0.1;
+    z-index: 0;
+    transition: opacity 0.4s ease;
+}
+
+.cta-button:hover {
+    color: #000;
+    background-color: #fff;
+    box-shadow: 0 0 30px rgba(255,255,255,0.6);
+}
+
+.cta-button:hover::before {
+    opacity: 0.5;
+    mix-blend-mode: difference;
+}
+
+.cta-button span {
+    position: relative;
+    z-index: 1; /* Above the texture */
+}
+
+/* --- CONTACT SECTION --- */
+.contact-section {
+    padding: 4rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: #fff;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .hero-logo {
+        max-height: 50vh;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .lyric-text {
+        font-size: 2rem;
+    }
+    .cta-button {
+        font-size: 1.5rem;
+        padding: 1rem 2rem;
+    }
+}
